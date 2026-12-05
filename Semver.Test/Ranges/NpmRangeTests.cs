@@ -125,6 +125,13 @@ public class NpmRangeTests
             Includes("2.x", "2.1.0-pre.0", true),
             Includes("1.1.x", "1.1.0-a", true),
             Includes("1.1.x", "1.1.1-a", true),
+            // tilde ranges are documented as equivalent to the matching x-range,
+            // so with includePrerelease they must accept the same prereleases. #512
+            Includes("~1.1", "1.1.0-a", true),
+            Includes("~1.1.x", "1.1.0-a", true),
+            Includes("~1.1", "1.1.1-a", true),
+            Includes("~2", "2.0.0-pre.0", true),
+            Includes("~2.x", "2.0.0-pre.0", true),
             Includes("*", "1.0.0-rc1", true),
             Includes("^1.0.0-0", "1.0.1-rc1", true),
             Includes("^1.0.0-rc2", "1.0.1-rc1", true),
@@ -133,7 +140,7 @@ public class NpmRangeTests
             Includes("1 - 2", "2.0.0-pre", true),
             Includes("1 - 2", "1.0.0-pre", true),
             Includes("1.0 - 2", "1.0.0-pre", true),
-
+            
             Includes("=0.7.x", "0.7.0-asdf", true),
             Includes(">=0.7.x", "0.7.0-asdf", true),
             Includes("<=0.7.x", "0.7.0-asdf", true),
