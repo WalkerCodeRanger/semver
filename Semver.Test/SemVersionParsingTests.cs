@@ -53,19 +53,19 @@ public class SemVersionParsingTests
         }
     }
 
-    public static readonly TheoryData<SemVersionStyles> InvalidSemVersionStyles = new TheoryData<SemVersionStyles>()
-    {
+    public static readonly TheoryData<SemVersionStyles> InvalidSemVersionStyles =
+    [
         // Optional minor flag without optional patch flag
         OptionalMinorPatch & ~OptionalPatch,
         // Next unused bit flag
         SemVersionStylesExtensions.AllowAll + 1,
-    };
+    ];
 
-    public static readonly TheoryData<int> InvalidMaxLength = new TheoryData<int>()
-    {
+    public static readonly TheoryData<int> InvalidMaxLength =
+    [
         -1,
         int.MinValue,
-    };
+    ];
 
     public static readonly TheoryData<ParsingTestCase> ParsingTestCases = ExpandTestCases(
         // version numbers given with the link in the spec to a regex for semver versions
@@ -598,8 +598,8 @@ public class SemVersionParsingTests
         IEnumerable<PrereleaseIdentifier>? prerelease = null,
         IEnumerable<MetadataIdentifier>? metadata = null)
         => ParsingTestCase.Valid(version, requiredStyles, major, minor, patch,
-            prerelease ?? Enumerable.Empty<PrereleaseIdentifier>(),
-            metadata ?? Enumerable.Empty<MetadataIdentifier>());
+            prerelease ?? [],
+            metadata ?? []);
 
     private static ParsingTestCase Valid(
         string version,
@@ -609,8 +609,8 @@ public class SemVersionParsingTests
         IEnumerable<PrereleaseIdentifier>? prerelease = null,
         IEnumerable<MetadataIdentifier>? metadata = null)
         => ParsingTestCase.Valid(version, Strict, major, minor, patch,
-            prerelease ?? Enumerable.Empty<PrereleaseIdentifier>(),
-            metadata ?? Enumerable.Empty<MetadataIdentifier>());
+            prerelease ?? [],
+            metadata ?? []);
 
     private static ParsingTestCase ValidLongVersion(int seed)
     {

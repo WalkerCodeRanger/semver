@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Semver.Test.Helpers;
 using Semver.Test.TestCases;
 using Xunit;
@@ -18,9 +18,8 @@ public class NpmRangeTests
     /// </summary>
     /// <remarks>The loose option is not supported, so loose test cases have been removed if
     /// they otherwise duplicate other test cases or modified to not require the loose option.</remarks>
-    public static readonly TheoryData<NpmRangeContainsTestCase> IncludesCases
-        = new TheoryData<NpmRangeContainsTestCase>
-        {
+    public static readonly TheoryData<NpmRangeContainsTestCase> IncludesCases =
+        [
             Includes("1.0.0 - 2.0.0", "1.2.3"),
             Includes("^1.2.3+build", "1.2.3"),
             Includes("^1.2.3+build", "1.3.0"),
@@ -140,16 +139,15 @@ public class NpmRangeTests
             Includes("<=0.7.x", "0.7.0-asdf", true),
 
             Includes(">=1.0.0 <=1.1.0", "1.1.0-pre", true),
-        };
+        ];
 
     /// <summary>
     /// npm version range excludes cases from https://github.com/npm/node-semver/blob/main/test/fixtures/range-exclude.js
     /// </summary>
     /// <remarks>The loose option is not supported, so loose test cases have been removed if
     /// they otherwise duplicate other test cases or modified to not require the loose option.</remarks>
-    public static readonly TheoryData<NpmRangeContainsTestCase> ExcludeCases
-        = new TheoryData<NpmRangeContainsTestCase>
-        {
+    public static readonly TheoryData<NpmRangeContainsTestCase> ExcludeCases =
+        [
             Excludes("1.0.0 - 2.0.0", "2.2.3"),
             Excludes("1.2.3+asdf - 2.4.3+asdf", "1.2.3-pre.2"),
             Excludes("1.2.3+asdf - 2.4.3+asdf", "2.4.3-alpha"),
@@ -245,20 +243,19 @@ public class NpmRangeTests
             Excludes(">=1.0.0 <1.1.0", "1.1.0"),
             Excludes(">=1.0.0 <1.1.0", "1.1.0", true),
             Excludes(">=1.0.0 <1.1.0", "1.1.0-pre"),
-            Excludes(">=1.0.0 <1.1.0-pre", "1.1.0-pre")
-        };
+            Excludes(">=1.0.0 <1.1.0-pre", "1.1.0-pre"),
+        ];
 
     /// <summary>
     /// npm version range parsing cases from https://github.com/npm/node-semver/blob/main/test/fixtures/range-parse.js
     /// </summary>
     /// <remarks>The loose option is not supported, so loose test cases have been removed if
     /// they otherwise duplicate other test cases or modified to not require the loose option.</remarks>
-    public static readonly TheoryData<NpmRangeParsingTestCase> ParsingCases
-        = new TheoryData<NpmRangeParsingTestCase>()
-        {
+    public static readonly TheoryData<NpmRangeParsingTestCase> ParsingCases =
+        [
             Valid("1.0.0 - 2.0.0", Inclusive("1.0.0", "2.0.0")),
             Valid("1.0.0 - 2.0.0", true, Inclusive("1.0.0", "2.0.0", true)), // Corrected, npm has >=1.0.0-0 <2.0.1-0
-            Valid("1 - 2", InclusiveOfStart("1.0.0","3.0.0-0")),
+            Valid("1 - 2", InclusiveOfStart("1.0.0", "3.0.0-0")),
             Valid("1 - 2", true, InclusiveOfStart("1.0.0-0", "3.0.0-0", true)),
             Valid("1.0 - 2.0", InclusiveOfStart("1.0.0", "2.1.0-0")),
             Valid("1.0 - 2.0", true, InclusiveOfStart("1.0.0-0", "2.1.0-0", true)),
@@ -269,7 +266,7 @@ public class NpmRangeTests
             Valid(">=1.0.0", AtLeast("1.0.0")),
             Valid(">1.0.0", GreaterThan("1.0.0")),
             Valid("<=2.0.0", AtMost("2.0.0")),
-            Valid("1", InclusiveOfStart("1.0.0","2.0.0-0")),
+            Valid("1", InclusiveOfStart("1.0.0", "2.0.0-0")),
             Valid("<2.0.0", LessThan("2.0.0")),
             Valid(">= 1.0.0", AtLeast("1.0.0")),
             Valid(">=  1.0.0", AtLeast("1.0.0")),
@@ -336,7 +333,7 @@ public class NpmRangeTests
             Invalid(">=09090", ExceptionMessages.LeadingZeroInMajor, version: "09090"),
             Invalid(">=09090-0", ExceptionMessages.LeadingZeroInMajor, version: "09090-0"),
             Invalid<ArgumentNullException>(null, ExceptionMessages.NotNull),
-        };
+        ];
 
     [Theory]
     [MemberData(nameof(IncludesCases))]

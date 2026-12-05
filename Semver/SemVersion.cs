@@ -19,8 +19,8 @@ namespace Semver;
 [Serializable]
 public sealed class SemVersion : IEquatable<SemVersion>, ISerializable
 {
-    internal static readonly SemVersion Min = new SemVersion(BigInteger.Zero, BigInteger.Zero, BigInteger.Zero, new[] { PrereleaseIdentifier.Zero });
-    internal static readonly SemVersion MinRelease = new SemVersion(BigInteger.Zero, BigInteger.Zero, BigInteger.Zero);
+    internal static readonly SemVersion Min = new(BigInteger.Zero, BigInteger.Zero, BigInteger.Zero, new[] { PrereleaseIdentifier.Zero });
+    internal static readonly SemVersion MinRelease = new(BigInteger.Zero, BigInteger.Zero, BigInteger.Zero);
 
     internal const string InvalidSemVersionStylesMessage = "An invalid SemVersionStyles value was used.";
     private const string InvalidMajorVersionMessage = "Major version must be greater than or equal to zero.";
