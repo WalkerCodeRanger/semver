@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Semver.Test.Helpers;
 using Semver.Test.TestCases;
 using Xunit;
@@ -9,14 +9,14 @@ namespace Semver.Test;
 
 public class SemVersionRangeNpmParsingTests
 {
-    public static readonly TheoryData<int> InvalidMaxLength = new TheoryData<int>()
-    {
+    public static readonly TheoryData<int> InvalidMaxLength =
+    [
         -1,
         int.MinValue,
-    };
+    ];
 
-    public static readonly TheoryData<NpmRangeParsingTestCase> ParsingTestCases = new TheoryData<NpmRangeParsingTestCase>()
-    {
+    public static readonly TheoryData<NpmRangeParsingTestCase> ParsingTestCases =
+    [
         // Basic Operators
         Valid("<1.2.3", LessThan("1.2.3")),
         Valid("<= 1.2.3", AtMost("1.2.3")),
@@ -174,7 +174,7 @@ public class SemVersionRangeNpmParsingTests
 
         // Null range string
         Invalid<ArgumentNullException>(null, ExceptionMessages.NotNull),
-    };
+    ];
 
     [Theory]
     [MemberData(nameof(InvalidMaxLength))]
